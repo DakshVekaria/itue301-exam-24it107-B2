@@ -4,6 +4,8 @@ const authorize = require('../middleware/authorize');
 const validateParcel = require('../middleware/validateParcel');
 const Hub = require('../models/Hub');
 const Parcel = require('../models/Parcel');
+const Customer = require('../models/Customer');
+const parcelEvents = require('../events/parcelEvents');
 
 const router = express.Router();
 
@@ -62,12 +64,35 @@ router.post(
         status: 'booked',
       });
 
+      const customer = await Customer.findById(req.user.id)
+        .select('email')
+        .lean();
+
+      parcelEvents.emit('parcel-booked', {
+        trackingId: parcel.trackingId,
+        destinationCity: parcel.destinationCity,
+        email: customer?.email,
+      });
+
       return res.status(201).json({ success: true, parcel });
     } catch (err) {
       return next(err);
     }
   }
 );
+
+router.get('/', authGuard, authorize('agent'), async (req, res, next) => {
+  try {
+    const parcels = await Parcel.find()
+      .sort({ createdAt: -1 })
+      .populate('originHubId', 'name city')
+      .populate('customerId', 'name email');
+
+    return res.status(200).json({ success: true, parcels });
+  } catch (err) {
+    return next(err);
+  }
+});
 
 router.get('/my', authGuard, authorize('customer'), async (req, res, next) => {
   try {

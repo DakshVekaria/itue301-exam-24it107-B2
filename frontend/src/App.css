@@ -478,3 +478,75 @@
 .tracking-highlight {
   font-family: ui-monospace, Consolas, monospace;
 }
+
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.agent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.agent-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.agent-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.agent-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.agent-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.status-badge-plain {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  background-color: #f1f5f9;
+  color: var(--text);
+}
+
+.agent-done-text {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.hub-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+}
+
+.hub-on {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.hub-off {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
